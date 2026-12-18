@@ -1,0 +1,241 @@
+<?php
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ *
+ * Hyvä version of Mage2Expert_SocialShare::share_trigger.phtml. Same markup as
+ * the base template; the RequireJS/jQuery widget is replaced by a small vanilla
+ * script that reads the same config JSON.
+ *
+ * @var \Mage2Expert\SocialShare\Block\ShareTrigger $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \Hyva\Theme\ViewModel\HyvaCsp $hyvaCsp
+ */
+if (!$block->isShareEnabled()):
+    return;
+endif;
+
+$style = $block->getTriggerStyle();
+$iconUrl = $block->getTriggerIconUrl();
+?>
+<div class="mage2expert-socialshare"
+     data-page-type="<?= $escaper->escapeHtmlAttr($block->getPageType()) ?>"
+     data-position="<?= $escaper->escapeHtmlAttr($block->getTriggerPosition()) ?>"
+     data-socialshare-config="<?= $escaper->escapeHtmlAttr($block->getConfigJson()) ?>">
+    <button type="button"
+            class="mage2expert-socialshare__trigger mage2expert-socialshare__trigger--<?=
+                $escaper->escapeHtmlAttr($style) ?>"
+            data-role="socialshare-trigger"
+            aria-haspopup="dialog">
+        <?php if ($style !== 'text_only'): ?>
+            <span class="mage2expert-socialshare__trigger-icon" aria-hidden="true">
+                <?php if ($iconUrl): ?>
+                    <img src="<?= $escaper->escapeUrl($iconUrl) ?>" alt="" />
+                <?php else: ?>
+                    <?= /* @noEscape */ $block->getDefaultTriggerIconMarkup() ?>
+                <?php endif; ?>
+            </span>
+        <?php endif; ?>
+        <?php if ($style !== 'icon_only'): ?>
+            <span class="mage2expert-socialshare__trigger-label"><?=
+                $escaper->escapeHtml($block->getTriggerLabel()) ?></span>
+        <?php endif; ?>
+    </button>
+
+    <?= $block->getChildHtml('modal') ?>
+</div>
+<script>
+    (() => {
+        'use strict';
+
+        const focusableSelector = 'a, button, input';
+        const isVisible = (el) => !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+
+        const legacyCopy = (text) => {
+            const textarea = document.createElement('textarea');
+            textarea.readOnly = true;
+            textarea.style.position = 'fixed';
+            textarea.style.top = '-1000px';
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            textarea.remove();
+        };
+
+        const reposition = (container, config) => {
+            if (config.pageType !== 'product') {
+                return;
+            }
+            const position = config.trigger && config.trigger.position;
+            if (position === 'below_product_name') {
+                const title = document.querySelector('.product-info-main .card .page-title');
+                const card = title && title.closest('.card');
+                let anchor = title;
+                while (anchor && anchor.parentElement && anchor.parentElement !== card) {
+                    anchor = anchor.parentElement;
+                }
+                if (anchor && card) {
+                    anchor.after(container);
+                }
+            } else if (position === 'product_gallery') {
+                const gallery = document.getElementById('gallery');
+                if (gallery) {
+                    container.classList.add('mage2expert-socialshare--gallery');
+                    (gallery.querySelector(':scope > .relative') || gallery).appendChild(container);
+                }
+            } else if (position === 'sticky_sidebar') {
+                container.classList.add('mage2expert-socialshare--sticky-sidebar');
+                document.body.appendChild(container);
+            }
+        };
+
+        const init = (container) => {
+            if (container.dataset.socialshareReady) {
+                return;
+            }
+            container.dataset.socialshareReady = '1';
+
+            let config;
+            try {
+                config = JSON.parse(container.dataset.socialshareConfig || '{}');
+            } catch (e) {
+                return;
+            }
+            const modalConfig = config.modal || {};
+            const copyConfig = config.copyLink || {};
+            const trigger = container.querySelector('[data-role="socialshare-trigger"]');
+            const modal = container.querySelector('[data-role="socialshare-modal"]');
+            if (!trigger || !modal) {
+                return;
+            }
+            const overlay = modal.querySelector('[data-role="socialshare-overlay"]');
+            const closeButton = modal.querySelector('[data-role="socialshare-close"]');
+            const copyInput = modal.querySelector('[data-role="socialshare-copy-input"]');
+            const copyButton = modal.querySelector('[data-role="socialshare-copy-button"]');
+            let copyResetTimer = null;
+            let lastFocused = null;
+
+            document.body.appendChild(modal);
+            modal.classList.remove('_animate-fade', '_animate-slide-up');
+            if (modalConfig.animation === 'slide_up') {
+                modal.classList.add('_animate-slide-up');
+            } else if (modalConfig.animation === 'fade') {
+                modal.classList.add('_animate-fade');
+            }
+            reposition(container, config);
+
+            const focusables = () => Array.from(modal.querySelectorAll(focusableSelector)).filter(isVisible);
+
+            const openModal = () => {
+                lastFocused = document.activeElement;
+                if (overlay) {
+                    if (modalConfig.showOverlay) {
+                        overlay.style.opacity = String((modalConfig.overlayOpacity || 0) / 100);
+                        overlay.style.display = '';
+                    } else {
+                        overlay.style.display = 'none';
+                    }
+                }
+                modal.setAttribute('aria-hidden', 'false');
+                modal.classList.add('_active');
+                trigger.setAttribute('aria-expanded', 'true');
+                window.setTimeout(() => {
+                    const first = focusables()[0];
+                    if (first) {
+                        first.focus();
+                    }
+                }, 0);
+            };
+
+            const closeModal = () => {
+                modal.setAttribute('aria-hidden', 'true');
+                modal.classList.remove('_active');
+                trigger.setAttribute('aria-expanded', 'false');
+                if (lastFocused && lastFocused.focus) {
+                    lastFocused.focus();
+                }
+            };
+
+            const showCopied = () => {
+                window.clearTimeout(copyResetTimer);
+                copyButton.classList.add('_copied');
+                copyButton.textContent = copyConfig.confirmText || '';
+                copyResetTimer = window.setTimeout(() => {
+                    copyButton.classList.remove('_copied');
+                    copyButton.textContent = copyButton.dataset.label || '';
+                }, copyConfig.confirmDuration || 2000);
+            };
+
+            trigger.addEventListener('click', () => {
+                if (config.webShareApiEnabled && typeof navigator.share === 'function') {
+                    const resolved = config.resolved || {};
+                    navigator.share({title: resolved.text, text: resolved.text, url: resolved.url})
+                        .catch(() => {});
+                    return;
+                }
+                openModal();
+            });
+
+            if (closeButton) {
+                closeButton.addEventListener('click', closeModal);
+            }
+            if (overlay && modalConfig.closeOnOverlayClick) {
+                overlay.addEventListener('click', closeModal);
+            }
+            if (modalConfig.closeOnEsc) {
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && modal.classList.contains('_active')) {
+                        closeModal();
+                    }
+                });
+            }
+
+            modal.addEventListener('keydown', (event) => {
+                if (event.key !== 'Tab') {
+                    return;
+                }
+                const items = focusables();
+                if (!items.length) {
+                    return;
+                }
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            });
+
+            if (copyButton && copyInput) {
+                copyButton.addEventListener('click', () => {
+                    const text = copyInput.value;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(showCopied, () => {
+                            legacyCopy(text);
+                            showCopied();
+                        });
+                    } else {
+                        legacyCopy(text);
+                        showCopied();
+                    }
+                });
+            }
+
+            modal.querySelectorAll('[data-role="socialshare-action"][data-platform="print"]').forEach((button) => {
+                button.addEventListener('click', () => window.print());
+            });
+        };
+
+        const initAll = () => document.querySelectorAll('.mage2expert-socialshare').forEach(init);
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAll, {once: true});
+        } else {
+            initAll();
+        }
+    })();
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

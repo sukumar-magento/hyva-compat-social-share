@@ -1,0 +1,376 @@
+/*
+ * Mage2Expert Social Share - Hyvä styles.
+ * Compiled from Mage2Expert_SocialShare::css/source/_module.less (Luma rem = 10px, converted to px).
+ */
+.mage2expert-socialshare {
+  display: inline-block;
+  position: relative;
+}
+.mage2expert-socialshare[data-page-type='category'] {
+  display: block;
+  margin: 0 0 24px;
+  text-align: right;
+}
+.mage2expert-socialshare__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #2b93de, #125e94);
+  box-sizing: border-box;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px 12px 16px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  appearance: none;
+  -webkit-appearance: none;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  contain: layout style paint;
+  box-shadow: 0 2px 6px rgba(18, 94, 148, 0.35) !important;
+  transition: box-shadow 0.15s ease, color 0.15s ease;
+}
+.mage2expert-socialshare__trigger:hover {
+  background: linear-gradient(135deg, #2b93de, #125e94) !important;
+  border: none !important;
+  color: #000 !important;
+  box-shadow: 0 6px 16px rgba(18, 94, 148, 0.5) !important;
+}
+.mage2expert-socialshare__trigger:active {
+  background: linear-gradient(135deg, #2b93de, #125e94) !important;
+  border: none !important;
+  color: #000 !important;
+  box-shadow: 0 1px 4px rgba(18, 94, 148, 0.3) !important;
+}
+.mage2expert-socialshare__trigger:focus {
+  background: linear-gradient(135deg, #2b93de, #125e94) !important;
+  border: none !important;
+  outline: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 6px rgba(18, 94, 148, 0.35) !important;
+}
+.mage2expert-socialshare__trigger:focus-visible {
+  border: none !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(18, 94, 148, 0.4), 0 2px 6px rgba(18, 94, 148, 0.35) !important;
+}
+.mage2expert-socialshare__trigger--icon_only {
+  padding: 12px;
+}
+.mage2expert-socialshare__trigger--text_only .mage2expert-socialshare__trigger-icon {
+  display: none;
+}
+.mage2expert-socialshare__trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: inherit;
+}
+.mage2expert-socialshare__trigger-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.mage2expert-socialshare__trigger-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.mage2expert-socialshare--sticky-sidebar .mage2expert-socialshare__trigger {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  z-index: 500;
+  border-radius: 10px 0 0 10px;
+}
+.mage2expert-socialshare__modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  padding: 20px;
+}
+.mage2expert-socialshare__modal._active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mage2expert-socialshare__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(18, 20, 28, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.mage2expert-socialshare__dialog {
+  position: relative;
+  background: #fff;
+  border-radius: 20px;
+  padding: 34px 30px 30px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 70px rgba(16, 24, 40, 0.3);
+}
+._animate-slide-up .mage2expert-socialshare__dialog {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+  transform: translateY(24px);
+  opacity: 0;
+}
+._active._animate-slide-up .mage2expert-socialshare__dialog {
+  transform: translateY(0);
+  opacity: 1;
+}
+._animate-fade .mage2expert-socialshare__dialog {
+  transition: opacity 0.2s ease;
+  opacity: 0;
+}
+._active._animate-fade .mage2expert-socialshare__dialog {
+  opacity: 1;
+}
+.mage2expert-socialshare__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #f2f4f7;
+  border: none;
+  border-radius: 50%;
+  margin: 0;
+  cursor: pointer;
+  color: #8a8f99;
+  font-size: 17px;
+  line-height: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.mage2expert-socialshare__close span {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
+.mage2expert-socialshare__close::before {
+  content: '\00d7';
+}
+.mage2expert-socialshare__close:hover {
+  background: #e7eaf0;
+  color: #23272f;
+}
+.mage2expert-socialshare__heading {
+  margin: 0 0 24px;
+  padding-right: 26px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: #23272f;
+}
+.mage2expert-socialshare__copy-row {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 24px;
+  border: 1.5px solid #e2e5ec;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f9fafb;
+  transition: border-color 0.15s ease;
+}
+.mage2expert-socialshare__copy-row:focus-within {
+  border-color: #1979c3;
+}
+.mage2expert-socialshare__copy-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #8a8f99;
+  font-size: 12.5px;
+  box-sizing: border-box;
+}
+.mage2expert-socialshare__copy-input:focus {
+  outline: none;
+  color: #23272f;
+}
+.mage2expert-socialshare__copy-button {
+  white-space: nowrap;
+  padding: 0 20px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: #1979c3;
+  color: #fff;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: normal;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease;
+}
+.mage2expert-socialshare__copy-button:hover {
+  background: #125e94;
+}
+.mage2expert-socialshare__copy-button._copied {
+  background: #2e9e5b;
+}
+.mage2expert-socialshare__platforms {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mage2expert-socialshare__platform {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.mage2expert-socialshare__platform-link,
+.mage2expert-socialshare__platform-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: #23272f;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.mage2expert-socialshare__platform-link:hover .mage2expert-socialshare__platform-icon-wrap,
+.mage2expert-socialshare__platform-button:hover .mage2expert-socialshare__platform-icon-wrap {
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.24);
+}
+.mage2expert-socialshare__platform-link:hover .mage2expert-socialshare__platform-label,
+.mage2expert-socialshare__platform-button:hover .mage2expert-socialshare__platform-label {
+  color: #23272f;
+}
+.mage2expert-socialshare__platform-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #8a8f99;
+  box-shadow: 0 2px 6px rgba(16, 24, 40, 0.14);
+  transition: box-shadow 0.18s ease;
+}
+.mage2expert-socialshare__platform-icon-wrap--whatsapp {
+  background: #25d366;
+}
+.mage2expert-socialshare__platform-icon-wrap--facebook {
+  background: #1877f2;
+}
+.mage2expert-socialshare__platform-icon-wrap--messenger {
+  background: #0084ff;
+}
+.mage2expert-socialshare__platform-icon-wrap--telegram {
+  background: #26a5e4;
+}
+.mage2expert-socialshare__platform-icon-wrap--twitter {
+  background: #14171a;
+}
+.mage2expert-socialshare__platform-icon-wrap--linkedin {
+  background: #0a66c2;
+}
+.mage2expert-socialshare__platform-icon-wrap--mail {
+  background: #64748b;
+}
+.mage2expert-socialshare__platform-icon-wrap--pinterest {
+  background: #e60023;
+}
+.mage2expert-socialshare__platform-icon-wrap--print {
+  background: #64748b;
+}
+.mage2expert-socialshare__platform-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.mage2expert-socialshare__platform-label {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  color: #8a8f99;
+  transition: color 0.15s ease;
+}
+@media only screen and (max-width: 640px) {
+  .mage2expert-socialshare__dialog {
+    padding: 28px 18px 22px;
+  }
+  .mage2expert-socialshare__platforms {
+    gap: 2px;
+  }
+  .mage2expert-socialshare__platform-icon-wrap {
+    width: 40px;
+    height: 40px;
+  }
+  .mage2expert-socialshare__platform-label {
+    font-size: 9px;
+  }
+}
+@media print {
+  .mage2expert-socialshare {
+    display: none !important;
+  }
+}
+
+/* Hyvä placement tweaks */
+.product-info-main .mage2expert-socialshare[data-page-type='product'] {
+  margin-top: 16px;
+}
+.mage2expert-socialshare--gallery {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+}
+.mage2expert-socialshare__modal img {
+  display: inline-block;
+}
